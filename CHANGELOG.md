@@ -2,6 +2,7 @@
 
 Small improvements made by the improvement loop, newest first.
 
+- Full button audit (every button on every screen and sheet clicked, no errors). Dark mode now uses the same blue accent as light mode with neutral greys; fixed the serif font on the GPS map button.
 - Self-mapping: on holes with no course data, the app saves the tee (first marked shot) and green (your putts) from shot tracking, so every course maps itself as you play. Course builder merges clubs OSM splits into two areas.
 - Rondebosch fully mapped: tees and greens for holes 2, 3, 4, 13 and 17 traced from satellite (GPS distances on all 18 holes).
 - Rondebosch tee boxes with rating & slope (TheGrint): Yellow 72.0/128, White 69.8/124, Red 67.5/119 (men); ladies 78.8/137, 76.4/131, 73.5/123. Courses with built-in tees no longer say rating & slope are missing.
