@@ -85,6 +85,17 @@ for (const e of [...fj.elements, ...wj.elements]) {
   }
 }
 
+// OSM sometimes splits one club into two areas (front/back nine) with the same name: merge them
+for (let i = 0; i < courses.length; i++) for (let j = courses.length - 1; j > i; j--) {
+  const a = courses[i], b = courses[j];
+  if (!a.name || a.name.toLowerCase() !== b.name.toLowerCase() || dist(a.center, b.center) > 4000) continue;
+  a.holes.push(...b.holes); a.greens.push(...b.greens); a.hazards.push(...b.hazards);
+  a.bb = [Math.min(a.bb[0], b.bb[0]), Math.min(a.bb[1], b.bb[1]), Math.max(a.bb[2], b.bb[2]), Math.max(a.bb[3], b.bb[3])];
+  a.center = [R((a.bb[0] + a.bb[2]) / 2), R((a.bb[1] + a.bb[3]) / 2)]; a.area += b.area;
+  for (const k of Object.keys(b.tags)) if (!(k in a.tags)) a.tags[k] = b.tags[k];
+  courses.splice(j, 1);
+}
+
 mkdirSync(OUT, { recursive: true });
 for (const f of readdirSync(OUT)) if (f.endsWith('.json')) unlinkSync(`${OUT}/${f}`);
 const index = [], used = new Set();

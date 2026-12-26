@@ -51,6 +51,19 @@ const zoneMetres = () => (S.settings.unit === 'yd' ? S.settings.zone * 0.9144 : 
 /* ---------- course geo store ---------- */
 function geoKey() { const r = activeRound(); return ((r && r.course) || 'unnamed').trim().toLowerCase(); }
 function courseGeo() { const k = geoKey(); return (S.geo[k] = S.geo[k] || { holes: {}, greens: [] }); }
+/* Self-mapping: on a hole the course data doesn't cover, your tracked shots map it.
+   Tee = your first marked shot; green = where you marked shots on the green (putts). Saved for next time. */
+function learnHoleGeo(h) {
+  const sh = (h.shots || []).filter(s => s.lat != null && (s.acc || 0) <= 20); if (!sh.length) return;
+  const geo = courseGeo(), cur = geo.holes[h.n] || {}, upd = {};
+  const on = sh.filter(s => s.lie === 'green' || s.club === 'Pt');
+  if (!cur.c && on.length) upd.c = [on.reduce((a, s) => a + s.lat, 0) / on.length, on.reduce((a, s) => a + s.lng, 0) / on.length].map(v => Math.round(v * 1e5) / 1e5);
+  const t = h.shots[0];
+  if (!cur.tee && t && t.lie === 'tee' && (t.acc || 0) <= 20) upd.tee = [t.lat, t.lng];
+  if (!Object.keys(upd).length) return;
+  geo.holes[h.n] = Object.assign({}, cur, upd, { learned: true }); saveGeo();
+  if (upd.c) toast(`Hole ${h.n} green saved from your shots`);
+}
 function holeGeo(n) { const g = courseGeo().holes[n]; return g && g.c ? g : null; }
 function greenDistances(n) {
   const g = holeGeo(n), o = typeof originPt === 'function' ? originPt() : M.me; if (!g || !o) return null;
@@ -551,7 +564,7 @@ Object.assign(ACTIONS, {
   setPutts(v) { const h = curHole(); clampHole(h); h.putts = Number(v); clampHole(h); touch(h); },
   finishHoleMap() {
     M.who = null; ROT.follow = true; M.aim = null; M.aimClub = null;
-    const r = activeRound(), h = curHole(); clampHole(h); touch(h); M.sheet = null; M.target = null;
+    const r = activeRound(), h = curHole(); clampHole(h); touch(h); learnHoleGeo(h); M.sheet = null; M.target = null;
     if (S.hole >= r.holes.length - 1) { if (confirm('Finish the round?')) ACTIONS.finishRound(); return; }
     S.hole++; M.club = 'Dr'; setTimeout(fitHole, 0);
   },
@@ -563,7 +576,7 @@ Object.assign(ACTIONS, {
   clearTarget() { M.target = null; },
   recenter() { ROT.follow = true; fitHole(); },
   mapPrev() { ROT.follow = true; S.hole = Math.max(0, S.hole - 1); M.target = null; M.aim = null; M.aimClub = null; M.setPin = M.setTee = false; M.club = 'Dr'; setTimeout(fitHole, 0); },
-  mapNext() { ROT.follow = true; const h = curHole(); if (!h.done && h.score != null) h.done = true; S.hole = Math.min(activeRound().holes.length - 1, S.hole + 1); M.target = null; M.aim = null; M.aimClub = null; M.setPin = M.setTee = false; M.club = 'Dr'; setTimeout(fitHole, 0); },
+  mapNext() { ROT.follow = true; const h = curHole(); if (!h.done && h.score != null) h.done = true; learnHoleGeo(h); S.hole = Math.min(activeRound().holes.length - 1, S.hole + 1); M.target = null; M.aim = null; M.aimClub = null; M.setPin = M.setTee = false; M.club = 'Dr'; setTimeout(fitHole, 0); },
   findGreens() { M.sheet = null; autoFind(true); },
   clearGreen() { delete courseGeo().holes[curHole().n]; saveGeo(); },
 });
