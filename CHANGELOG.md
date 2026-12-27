@@ -2,6 +2,7 @@
 
 Small improvements made by the improvement loop, newest first.
 
+- Built-in tee boxes with rating & slope for 19 Cape Town courses (Royal Cape, King David Mowbray, Parow, Bellville, Milnerton, Durbanville, Clovelly, Westlake, Steenberg, Metropolitan, Atlantic Beach, Kuils River, Erinvale, De Zalze, Stellenbosch, Strand, Somerset West, Paarl, Pearl Valley).
 - Full button audit (every button on every screen and sheet clicked, no errors). Dark mode now uses the same blue accent as light mode with neutral greys; fixed the serif font on the GPS map button.
 - Self-mapping: on holes with no course data, the app saves the tee (first marked shot) and green (your putts) from shot tracking, so every course maps itself as you play. Course builder merges clubs OSM splits into two areas.
 - Rondebosch fully mapped: tees and greens for holes 2, 3, 4, 13 and 17 traced from satellite (GPS distances on all 18 holes).

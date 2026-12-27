@@ -28,6 +28,8 @@ function teeOptions(d) {
   if (d.teeSets && d.teeSets.length) return d.teeSets;
   const b = BUILTIN_COURSES.find(x => sameCourse(x.name, d.course) && x.teeSets);
   if (b) { d.teeSets = b.teeSets; return d.teeSets; }
+  const k = typeof knownTees === 'function' && !d.cr && !d.slope ? knownTees(d.course, d) : null;
+  if (k) { d.teeSets = k; d.teeIdx = 0; applyTee(d, k[0]); return d.teeSets; }
   return d.cr || d.slope ? [{ name: d.tees || 'Standard', g: 'M', cr: Number(d.cr) || null, slope: Number(d.slope) || null, pars: d.pars.slice(0, d.count), si: d.si, len: d.len }] : [];
 }
 const teeLen = t => (t.len && t.len.some(Boolean) ? sum(t.len.map(x => x || 0)) : null);
