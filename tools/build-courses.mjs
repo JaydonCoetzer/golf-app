@@ -101,7 +101,8 @@ for (const f of readdirSync(OUT)) if (f.endsWith('.json')) unlinkSync(`${OUT}/${
 const index = [], used = new Set();
 for (const c of courses) {
   if (!c.name && !c.holes.length) continue;
-  const name = c.name || 'Unnamed golf course';
+  const NAMES = { r8259804: 'Malmesbury Golf Club' }; // OSM courses mapped without a name
+  const name = c.name || NAMES[c.osm] || 'Unnamed golf course';
   let id = slug(name) || c.osm; if (used.has(id)) id = `${id}-${c.osm}`; used.add(id);
   // one line per hole number (closest to the course centre when a club reuses numbers)
   const byN = {};
