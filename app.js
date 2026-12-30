@@ -7,6 +7,11 @@ const DEFAULT_SETTINGS = { hcp: '', zone: 100, unit: 'm', target: 15, szGoal: 70
 const STD_PARS = [4, 4, 3, 4, 5, 4, 3, 4, 5, 4, 4, 3, 4, 5, 4, 3, 4, 5];
 /* Built-in course cards. Par and stroke index (men's) from public scorecards; check against the club card. */
 const BUILTIN_COURSES = [
+  // Golfify / TheGrint scorecard (Dec 2026): men's tee lengths in metres; tee ratings in tees.js
+  { name: 'Langebaan Country Estate', area: 'Langebaan, West Coast', center: [-33.0775, 18.0500],
+    pars: [4, 4, 3, 5, 4, 3, 4, 5, 4, 4, 3, 5, 4, 4, 4, 3, 4, 5],
+    si: [1, 9, 11, 17, 7, 13, 5, 15, 3, 6, 18, 16, 4, 12, 2, 10, 8, 14],
+    len: [358, 335, 188, 454, 362, 145, 394, 494, 405, 328, 144, 469, 399, 338, 364, 158, 320, 416] },
   // TheGrint scorecard (Nov 2026): pars/SI for all 18; tee ratings below in setup.js
   { name: 'Rondebosch Golf Club', area: 'Mowbray, Cape Town', tees: 'Yellow', cr: 72.0, slope: 128, center: [-33.95248, 18.49315],
     pars: [4, 3, 5, 4, 4, 3, 4, 4, 5, 4, 4, 3, 5, 4, 4, 3, 5, 4],
