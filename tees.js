@@ -22,7 +22,7 @@ const TEE_DB = [
   [/somerset west/i, [['White','M',5665,70.6,128],['Red','M',4787,66.0,111]]],
   [/^paarl/i, [['Yellow','M',6214,72.7,134],['White','M',5978,71.5,134],['Blue','M',5598,69.7,127],['Red','M',5080,67.1,115]]],
   [/langebaan country/i, [['Yellow','M',6269,73.1,123],['White','M',6071,null,null],['Red','W',5202,null,null]]],
-  [/malmesbury/i, [['White','M',5990,71.5,122]]],
+  [/malmesbury/i, [['Men','M',6021,71.5,123]]],
   [/pearl valley/i, [['Black','M',6577,75.5,134],['Yellow','M',6162,73.5,138],['White','M',5716,70.6,129],['Green','M',5358,68.9,126],['Red','M',4655,65.0,110]]],
 ];
 

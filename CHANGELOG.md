@@ -2,6 +2,7 @@
 
 Small improvements made by the improvement loop, newest first.
 
+- Malmesbury Golf Club remapped from SwingU screenshots: 9 holes played twice (par 72), every tee and green placed; Men 71.5/123.
 - Malmesbury Golf Club (Mount Royal): named the fully mapped OpenStreetMap course (18 holes, par 73, GPS tees and greens) and added White tee 71.5/122.
 - Added Langebaan Country Estate: full scorecard (par, stroke index, metres) and Yellow/White/Red tees (Yellow 73.1/123).
 - Built-in tee boxes with rating & slope for 19 Cape Town courses (Royal Cape, King David Mowbray, Parow, Bellville, Milnerton, Durbanville, Clovelly, Westlake, Steenberg, Metropolitan, Atlantic Beach, Kuils River, Erinvale, De Zalze, Stellenbosch, Strand, Somerset West, Paarl, Pearl Valley).
